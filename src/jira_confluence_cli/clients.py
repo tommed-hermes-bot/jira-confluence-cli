@@ -175,8 +175,8 @@ class ConfluenceClient:
         Raises:
             httpx.HTTPError: If the API request fails
         """
-        endpoint = f"/wiki/api/v2/pages/{page_id}"
-        params = {"expand": "body.storage,metadata"}
+        endpoint = f"/rest/api/content/{page_id}"
+        params = {"expand": "body.storage"}
 
         response = self.client.get(endpoint, params=params)
         response.raise_for_status()
@@ -194,10 +194,13 @@ class ConfluenceClient:
         Returns:
             Parsed ConfluencePage object
         """
-        created = self._parse_datetime(data.get("createdAt"))
-        updated = self._parse_datetime(data.get("updatedAt"))
+        # v1 API uses 'created' and 'lastModified'
+        # v2 API uses 'createdAt' and 'updatedAt'
+        created = self._parse_datetime(data.get("created") or data.get("createdAt"))
+        updated = self._parse_datetime(data.get("lastModified") or data.get("updatedAt"))
 
-        author_info = data.get("createdBy", {})
+        # Author info - v1 API nests it in metadata.createdBy
+        author_info = data.get("metadata", {}).get("createdBy") or data.get("createdBy", {})
         author_name = author_info.get("displayName", "Unknown")
 
         # Extract content from body.storage

@@ -12,6 +12,9 @@ license = { text = "MIT" }
 authors = [
     { name = "Tom Medhurst", email = "tom@brady.tech" }
 ]
+contributors = [
+    { name = "Tom Medhurst", email = "tom@brady.tech" }
+]
 keywords = ["jira", "confluence", "cli", "api"]
 classifiers = [
     "Development Status :: 3 - Alpha",
